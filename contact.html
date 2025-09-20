@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - QuickBlood</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0d1b3d;
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+header h1 {
+  font-size: 3em;
+  color: #ff0000;
+  text-shadow: 0 0 15px #ff4d4d, 0 0 30px #ff0000;
+}
+
+/* Back button */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5em;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.contact-info, form {
+  flex: 1 1 400px;
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.contact-info h2, form h2 {
+  color: #ff4d4d;
+  margin-bottom: 15px;
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+.contact-info a {
+  color: #ff4d4d;
+  text-decoration: none;
+}
+
+label {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 1.1em;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 1em;
+}
+
+textarea {
+  height: 120px;
+  resize: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.2em;
+  background: linear-gradient(45deg, #ff0000, #cc0000);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff0000;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #cc0000, #ff4d4d);
+  box-shadow: 0 0 25px #ff4d4d, 0 0 40px #ff0000;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #08122b;
+  margin-top: 40px;
+  font-size: 0.9em;
+  color: #bbb;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Back button now opens registration.html -->
+  <a href="registration.html" class="back-btn">&#8592; Back</a>
+  <h1>Contact Us</h1>
+  <p>We’d love to hear from you! Get in touch with us anytime.</p>
+</header>
+
+<div class="container">
+
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <h2>📞 Get in Touch</h2>
+    <p><b>📍 Address:</b> QuickBlood Office, Pune, India</p>
+    <p><b>📧 Email:</b> <a href="mailto:quickblood@gmail.com">quickblood@gmail.com</a></p>
+    <p><b>📱 Phone:</b> +91 98765 43210</p>
+    <p><b>🌐 Website:</b> <a href="#">www.quickblood.org</a></p>
+  </div>
+
+  <!-- Contact Form -->
+  <form>
+    <h2>💌 Send us a Message</h2>
+    <label for="name">Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="email">Your Email</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <label for="message">Your Message</label>
+    <textarea id="message" placeholder="Write your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+</div>
+
+<footer>
+  © 2025 QuickBlood | Together We Save Lives ❤
+</footer>
+
+</body>
+</html>

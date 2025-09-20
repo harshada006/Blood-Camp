@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBlood - Welcome</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; font-family: 'Segoe UI', sans-serif; overflow:hidden; }
+
+  /* Background Video */
+  #bg-video {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    object-fit: cover;
+    z-index:-1;
+    filter: brightness(0.7); /* slightly darken video for text visibility */
+  }
+
+  /* Overlay content */
+  .overlay {
+    position: relative;
+    height:100%;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding:20px;
+    color:#222;
+  }
+
+  h1 {
+    font-size:3rem;
+    color:#cc0000;
+    margin-bottom:20px;
+    animation: typing 3s steps(40, end);
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid #cc0000;
+  }
+  @keyframes typing { from { width:0 } to { width:100% } }
+
+  p {
+    font-size:1.3rem;
+    margin-bottom:30px;
+    color:#fff; /* white for visibility on video */
+    text-shadow: 0 0 10px #000;
+  }
+
+  button {
+    padding:15px 40px;
+    font-size:1.3rem;
+    color:white;
+    background: linear-gradient(45deg, #ff0000, #cc0000);
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff0000;
+    transition:0.3s;
+  }
+  button:hover {
+    background: linear-gradient(45deg, #cc0000, #ff4d4d);
+    box-shadow:0 0 30px #ff4d4d, 0 0 50px #ff0000;
+    transform: scale(1.05);
+  }
+
+  /* Optional animated blood drops */
+  .drop {
+    width:20px;
+    height:30px;
+    background:red;
+    position:absolute;
+    top:-50px;
+    clip-path: polygon(50% 0%, 100% 70%, 50% 100%, 0% 70%);
+    animation: fall 4s infinite linear;
+    box-shadow: 0 0 6px rgba(255,0,0,0.6);
+  }
+  @keyframes fall {
+    0% { top:-100px; opacity:1; }
+    70% { opacity:1; }
+    100% { top:100vh; opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Video Background -->
+<video autoplay muted loop id="bg-video">
+  <source src="BLOOD.mp4" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+
+<!-- Overlay Content -->
+<div class="overlay">
+  <h1>QuickBlood - Emergency Blood Donor Finder</h1>
+  <p>Connect donors and patients instantly. Save lives with one click.</p>
+  <button onclick="nextPage()">Get Started</button>
+</div>
+
+<script>
+function nextPage() {
+  window.location.href = "registration.html";
+}
+
+// Optional: animated blood drops
+const body = document.body;
+for(let i=0;i<8;i++){
+  const drop = document.createElement('div');
+  drop.className='drop';
+  drop.style.left=Math.random()*95+'vw';
+  drop.style.animationDuration=(3+Math.random()*2)+'s';
+  body.appendChild(drop);
+}
+</script>
+
+</body>
+</html>

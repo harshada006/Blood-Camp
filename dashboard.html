@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - QuickBlood</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { margin:0; font-family:Arial,sans-serif; background:#0d1b3d; color:#fff; }
+header { text-align:center; padding:20px; background:#c1121f; font-size:28px; font-weight:bold; position:relative; }
+.back-arrow { position:absolute; left:20px; top:20px; font-size:28px; cursor:pointer; color:#fff; text-decoration:none; }
+.back-arrow:hover { color:#ff4d4d; }
+
+.main-container { display:flex; flex-wrap:wrap; gap:20px; padding:80px 20px 20px; }
+.left-panel { flex:2; min-width:300px; }
+.right-panel { flex:1; min-width:280px; display:flex; flex-direction:column; gap:20px; }
+
+.card { background:#162447; border-radius:12px; padding:20px; box-shadow:0 0 10px rgba(0,0,0,0.5);}
+input, select, button { width:100%; padding:10px; margin:10px 0; border:none; border-radius:8px;}
+button { background:#c1121f; color:white; font-weight:bold; cursor:pointer;}
+button:hover{background:#ff2e2e;}
+
+table { width:100%; border-collapse:collapse; table-layout: fixed; word-wrap: break-word; }
+thead { background:#1b2a4b; }
+th, td { padding:10px; border-bottom:1px solid #444; text-align:center; font-size:14px; }
+th { position: sticky; top:0; z-index:2; }
+.table-container { max-height:400px; overflow-y:auto; }
+
+.chart-container { display:flex; flex-wrap:wrap; gap:20px; padding:20px; }
+.chart-card { flex:1; min-width:300px; background:#162447; border-radius:12px; padding:20px; box-shadow:0 0 10px rgba(0,0,0,0.5);}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="registration.html" class="back-arrow">&#8592;</a>
+  QuickBlood - Blood Bank Dashboard
+</header>
+
+<div class="main-container">
+  <!-- Donors -->
+  <div class="left-panel card">
+    <h2>Registered Donors</h2>
+    <input type="text" id="search" placeholder="Search by Blood Group" onkeyup="searchBlood()">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Age</th><th>Email</th><th>Mobile</th><th>Blood Group</th><th>City</th></tr>
+        </thead>
+        <tbody id="donorList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Stock + Receive/Distribute -->
+  <div class="right-panel">
+    <div class="card">
+      <h2>Blood Stock</h2>
+      <table>
+        <thead><tr><th>Blood Group</th><th>Units Available</th></tr></thead>
+        <tbody id="stockList"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Receive Blood</h2>
+      <select id="receiveGroup">
+        <option value="">Select Blood Group</option>
+        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+      </select>
+      <input type="number" id="receiveUnits" placeholder="Units" min="1">
+      <button onclick="receiveBlood()">Receive</button>
+    </div>
+
+    <div class="card">
+      <h2>Distribute Blood</h2>
+      <select id="distributeGroup">
+        <option value="">Select Blood Group</option>
+        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+      </select>
+      <input type="number" id="distributeUnits" placeholder="Units" min="1">
+      <button onclick="distributeBlood()">Distribute</button>
+    </div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="chart-container">
+  <div class="chart-card">
+    <h2>Blood Stock Chart</h2>
+    <canvas id="stockChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h2>Monthly Transactions</h2>
+    <canvas id="monthChart"></canvas>
+  </div>
+</div>
+
+<script>
+// Initialization
+if (!localStorage.getItem("initialized")) {
+  localStorage.setItem("stock", JSON.stringify({"A+":0,"A-":0,"B+":0,"B-":0,"AB+":0,"AB-":0,"O+":0,"O-":0}));
+  localStorage.setItem("donors", JSON.stringify([]));
+  localStorage.setItem("donations", JSON.stringify(new Array(12).fill(0)));
+  localStorage.setItem("initialized", "true");
+}
+
+// Load from localStorage
+let donors = JSON.parse(localStorage.getItem("donors")) || [];
+let stock = JSON.parse(localStorage.getItem("stock")) || {"A+":0,"A-":0,"B+":0,"B-":0,"AB+":0,"AB-":0,"O+":0,"O-":0};
+let donations = JSON.parse(localStorage.getItem("donations")) || new Array(12).fill(0);
+let months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let currentMonth = new Date().getMonth();
+
+// Save data
+function saveAll(){
+  localStorage.setItem("donors", JSON.stringify(donors));
+  localStorage.setItem("stock", JSON.stringify(stock));
+  localStorage.setItem("donations", JSON.stringify(donations));
+}
+
+// Display donors
+function displayDonors(){
+  let list=document.getElementById("donorList"); list.innerHTML="";
+  donors.forEach(d=>{
+    list.innerHTML+=`<tr>
+      <td>${d.name}</td><td>${d.age}</td><td>${d.email}</td><td>${d.mobile}</td><td>${d.bloodGroup}</td><td>${d.city}</td>
+    </tr>`;
+  });
+  updateStockTable();
+}
+
+// Search donors
+function searchBlood(){
+  let input=document.getElementById("search").value.toUpperCase();
+  let rows=document.querySelectorAll("#donorList tr");
+  rows.forEach(r=>{
+    r.style.display = r.cells[4].innerText.toUpperCase().includes(input) ? "" : "none";
+  });
+}
+
+// Update stock table
+function updateStockTable(){
+  let list=document.getElementById("stockList"); list.innerHTML="";
+  for(let group in stock){
+    list.innerHTML+=<tr><td>${group}</td><td>${stock[group]}</td></tr>;
+  }
+  saveAll();
+}
+
+// Receive blood
+function receiveBlood(){
+  let group=document.getElementById("receiveGroup").value;
+  let units=parseInt(document.getElementById("receiveUnits").value);
+  if(group && units>0){
+    stock[group]+=units;
+    donations[currentMonth]+=units;
+    updateStockTable();
+    updateCharts();
+    alert(units+" units received for "+group);
+    saveAll();
+  }
+}
+
+// Distribute blood
+function distributeBlood(){
+  let group=document.getElementById("distributeGroup").value;
+  let units=parseInt(document.getElementById("distributeUnits").value);
+  if(group && units>0){
+    if(stock[group]>=units){
+      stock[group]-=units;
+      donations[currentMonth]+=units;
+      updateStockTable();
+      updateCharts();
+      alert(units+" units distributed from "+group);
+      saveAll();
+    } else alert("Not enough stock!");
+  }
+}
+
+// Charts
+let stockChart=new Chart(document.getElementById("stockChart"),{
+  type:"bar",
+  data:{ labels:Object.keys(stock), datasets:[{label:"Units Available", data:Object.values(stock), backgroundColor:"#c1121f"}]},
+  options:{ responsive:true, scales:{ y:{ beginAtZero:true } } }
+});
+
+let monthChart=new Chart(document.getElementById("monthChart"),{
+  type:"line",
+  data:{ labels:months, datasets:[{label:"Blood Transactions", data:donations, borderColor:"green", fill:false}]},
+  options:{ responsive:true, scales:{ y:{ beginAtZero:true } } }
+});
+
+function updateCharts(){ 
+  stockChart.data.datasets[0].data=Object.values(stock); stockChart.update();
+  monthChart.data.datasets[0].data=donations; monthChart.update(); 
+}
+
+// Initialize
+displayDonors();
+updateCharts();
+</script>
+
+</body>
+</html>

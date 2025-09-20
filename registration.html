@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuickBlood - Registration</title>
+<style>
+  body { margin:0; font-family:Segoe UI,sans-serif; background:#0d1b3d; color:#fff;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; padding-top:100px; }
+  nav { position: fixed; top:0; left:0; width:100%; display:flex; justify-content:center; gap:20px;
+        background: rgba(0,0,0,0.6); padding:15px 0; }
+  nav a { text-decoration:none; color:white; padding:8px 20px; border-radius:20px; font-weight:bold;}
+  nav a:hover { background:#cc0000; }
+  .reg-form { background: rgba(255,255,255,0.05); padding: 30px; border-radius:15px;
+              text-align:center; width: 350px; margin-top:100px; }
+  input, select, button { width:100%; padding:12px; margin:10px 0; border:none; border-radius:8px; }
+  button { background:#c1121f; color:#fff; font-weight:bold; cursor:pointer; }
+  button:hover { background:#ff2e2e; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="registration.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="reg-form">
+  <h2>🩸 Register Donor</h2>
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="age" placeholder="Age">
+  <input type="email" id="email" placeholder="Email">
+  <input type="tel" id="mobile" placeholder="Mobile Number (10 digits)">
+  <select id="bloodGroup">
+    <option value="">Select Blood Group</option>
+    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+    <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+  </select>
+  <input type="text" id="city" placeholder="City">
+  <button onclick="registerDonor()">Register</button>
+</div>
+
+<script>
+function registerDonor(){
+  const donor = {
+    name: document.getElementById("name").value,
+    age: document.getElementById("age").value,
+    email: document.getElementById("email").value,
+    mobile: document.getElementById("mobile").value,
+    bloodGroup: document.getElementById("bloodGroup").value,
+    city: document.getElementById("city").value
+  };
+
+  if(!donor.name || !donor.age || !donor.email || !donor.mobile || !donor.bloodGroup || !donor.city){
+    alert("Please fill all details!");
+    return;
+  }
+  if(!/^\d{10}$/.test(donor.mobile)){
+    alert("Enter valid 10 digit mobile number!");
+    return;
+  }
+
+  let donors = JSON.parse(localStorage.getItem("donors")) || [];
+  donors.push(donor);
+  localStorage.setItem("donors", JSON.stringify(donors));
+
+  // अगर stock पहले से नहीं है तो initialize करो
+  if(!localStorage.getItem("stock")){
+    let stock = {"A+":0,"A-":0,"B+":0,"B-":0,"AB+":0,"AB-":0,"O+":0,"O-":0};
+    localStorage.setItem("stock", JSON.stringify(stock));
+  }
+
+  alert("Donor Registered Successfully!");
+  window.location.href="dashboard.html";
+}
+</script>
+</body>
+</html>

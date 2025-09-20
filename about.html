@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - QuickBlood</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0d1b3d;
+  color: #fff;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+  padding: 50px 20px 20px;
+  position: relative;
+}
+
+header h1 {
+  font-size: 3em;
+  color: #ff0000;
+  text-shadow: 0 0 15px #ff4d4d, 0 0 30px #ff0000;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4d4d; }
+  to { text-shadow: 0 0 30px #ff0000, 0 0 50px #ff4d4d; }
+}
+
+/* Back button */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5em;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Container & cards */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.card h2 {
+  color: #ff4d4d;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 1.1em;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #08122b;
+  margin-top: 40px;
+  font-size: 0.9em;
+  color: #bbb;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Back button now points to registration page -->
+  <a href="registration.html" class="back-btn">&#8592; Back</a>
+  <h1>About QuickBlood</h1>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🌍 Our Mission</h2>
+    <p>
+      QuickBlood is a community-driven initiative designed to make blood donation faster and easier. 
+      Our mission is to connect donors and patients instantly through a secure and reliable platform.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>💡 Why QuickBlood?</h2>
+    <p>
+      Every second counts during an emergency. QuickBlood bridges the gap between donors and receivers by 
+      providing real-time updates, easy donor search, and a safe communication channel.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>✨ Key Features</h2>
+    <p>
+      ✅ Donor Registration & Search <br>
+      ✅ Real-time Availability Dashboard <br>
+      ✅ Secure Contact System <br>
+      ✅ Community Support & Awareness
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>👩‍💻 Our Team</h2>
+    <p>
+      Built with passion and dedication by <b>ERROR20</b>, this project is aimed to save lives and 
+      spread awareness about the importance of blood donation.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 QuickBlood | Made with ❤ to Save Lives
+</footer>
+
+</body>
+</html>
